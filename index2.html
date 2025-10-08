@@ -1,0 +1,124 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Maison Bianca</title>
+
+  <!-- Polices élégantes -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+
+  <style>
+    html, body {
+      height: 100%;
+      margin: 0;
+      padding: 0;
+    }
+
+    body {
+      background-image: url("index3.png");
+      background-size: contain;
+      background-position: right center;
+      background-repeat: no-repeat;
+      background-color: #b88b68;
+      font-family: 'Playfair Display', serif;
+      color: #fff;
+      display: flex;
+      align-items: center;
+      justify-content: flex-start;
+      padding-left: 12vw;
+      text-align: left;
+      position: relative;
+    }
+
+    /* === Menu principal centré en haut === */
+    nav {
+      position: absolute;
+      top: 30px;
+      left: 50%;
+      transform: translateX(-50%);
+      display: flex;
+      gap: 50px;
+      font-family: 'Cormorant Garamond', serif; /* ✨ même écriture que la phrase */
+      font-size: 1.3rem;
+      letter-spacing: 1px;
+      text-transform: uppercase;
+      font-weight: 300;
+    }
+
+    nav a {
+      color: #fff;
+      text-decoration: none;
+      transition: color 0.3s, transform 0.2s;
+    }
+
+    nav a:hover {
+      color: #f4e8dc;
+      transform: scale(1.05);
+    }
+
+    /* === Bloc texte === */
+    .content {
+      transform: translateY(-5%);
+    }
+
+    h1 {
+      font-size: 4rem;
+      letter-spacing: 1px;
+      margin: 0;
+      font-weight: 600;
+      font-family: 'Playfair Display', serif; /* ✅ reste inchangé */
+    }
+
+    p {
+      font-family: 'Cormorant Garamond', serif; /* ✨ même police que le menu */
+      font-size: 1.6rem;
+      margin: 16px 0 40px 0;
+      color: #f5f5f5;
+      font-weight: 300;
+      letter-spacing: 0.5px;
+      font-style: italic;
+    }
+
+    /* --- Responsive --- */
+    @media (max-width: 768px) {
+      body {
+        flex-direction: column;
+        justify-content: center;
+        align-items: center;
+        background-size: cover;
+        background-position: center top;
+        text-align: center;
+        padding-left: 0;
+      }
+
+      nav {
+        top: 20px;
+        font-size: 1.1rem;
+        gap: 25px;
+      }
+
+      h1 {
+        font-size: 2.6rem;
+      }
+
+      p {
+        font-size: 1.1rem;
+      }
+    }
+  </style>
+</head>
+
+<body>
+  <nav>
+    <a href="#about">En savoir plus</a>
+    <a href="#contact">Contact</a>
+    <a href="#avis">Nos avis</a>
+  </nav>
+
+  <div class="content">
+    <h1>Maison Bianca</h1>
+    <p>L’élégance née d’un rêve</p>
+  </div>
+</body>
+</html>

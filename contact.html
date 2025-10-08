@@ -1,161 +1,263 @@
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-  <meta charset="UTF-8">
-  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
   <title>Contact — Maison Bianca</title>
 
-  <!-- Polices élégantes -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&display=swap" rel="stylesheet">
+  <!-- Polices -->
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
 
   <style>
-    html, body {
-      height: 100%;
-      margin: 0;
-      padding: 0;
-      font-family: 'Inter', sans-serif;
-      background-color: #fff; /* 🤍 fond blanc */
-      color: #8b5a2b; /* 🤎 texte marron */
+    :root{
+      --ink:#ffffff;         /* texte blanc sur fond */
+      --ink-soft:#f4ede7;    /* blanc doux */
+      --card:#ffffff;        /* carte formulaire */
+      --border:#eadfd6;
+      --accent:#b88b68;      /* brun-doré */
+      --shadow:0 16px 40px rgba(0,0,0,0.18);
+      --radius:22px;
     }
 
-    .container {
-      max-width: 800px;
-      margin: 0 auto;
-      padding: 8vh 20px;
-      display: flex;
-      flex-direction: column;
-      align-items: flex-start;
-      justify-content: center;
+    *{ box-sizing:border-box; }
+
+    html, body{
+      margin:0; padding:0; min-height:100%;
+      color:var(--ink);
+      /* === FOND avec ton image + voile léger pour l’harmonie === */
+      background:
+        linear-gradient(0deg, rgba(0,0,0,0.05), rgba(0,0,0,0.05)), /* léger voile */
+        url("contactBackground.png") no-repeat;
+      background-size: cover;
+      /* centre la zone lumineuse côté droit, comme ta capture */
+      background-position: 70% 60%;
     }
 
-    h1 {
-      font-family: 'Playfair Display', serif;
-      font-size: 3rem;
-      margin-bottom: 10px;
-      font-weight: 600;
-      color: #8b5a2b;
+    /* NAV (identique à la home : blanc centré, fin) */
+    nav{
+      position: sticky; top:0; z-index:50;
+      display:flex; justify-content:center; gap:48px;
+      padding:16px 20px;
+      background: rgba(184,139,104,0.25); /* voile chaud cohérent */
+      backdrop-filter: blur(4px);
+      border-bottom: 1px solid rgba(255,255,255,0.12);
+      font-family:'Cormorant Garamond', serif;
+      text-transform: uppercase; letter-spacing:1px;
+    }
+    nav a{
+      color:#fff; text-decoration:none; font-weight:300; font-size:1.05rem;
+      padding:6px 4px; border-bottom:1px solid transparent;
+      transition: color .25s, border-color .25s, transform .15s;
+    }
+    nav a:hover{ color:#f4e8dc; border-color:#f4e8dc; transform:translateY(-1px); }
+
+    /* CONTENU : gauche (titres), droite (formulaire) */
+    .wrap{
+      max-width:1200px; margin:64px auto; padding:0 28px;
+      display:grid; grid-template-columns: 1.1fr 0.9fr; gap:40px;
+      align-items:center;
     }
 
-    p.subtitle {
-      font-size: 1.2rem;
-      color: #7c4a1d;
-      margin-bottom: 40px;
+    /* Colonne gauche : style home */
+    .left h1{
+      margin:0 0 10px 0;
+      font-family:'Playfair Display', serif;
+      font-weight:600; letter-spacing:1px;
+      font-size: clamp(2.6rem, 5vw, 4rem);
+      color:#fff;
+      text-shadow: 0 2px 20px rgba(0,0,0,0.15);
+    }
+    .left p.baseline{
+      margin:0 0 34px 0;
+      font-family:'Cormorant Garamond', serif;
+      font-weight:300; font-size: clamp(1.1rem, 2.2vw, 1.4rem);
+      color: var(--ink-soft);
+      font-style: italic;
+      text-shadow: 0 1px 10px rgba(0,0,0,0.12);
     }
 
-    form {
-      width: 100%;
-      display: flex;
-      flex-direction: column;
-      gap: 20px;
+    /* Carte formulaire (lisible sur le fond clair de l’image) */
+    .card{
+      background: rgba(255,255,255,0.96);
+      color:#2b2b2b;
+      border:1px solid var(--border);
+      border-radius: var(--radius);
+      box-shadow: var(--shadow);
+      padding: clamp(20px, 3.6vw, 34px);
+      backdrop-filter: blur(2px);
+    }
+    .card h2{
+      margin:0 0 10px 0;
+      font-family:'Playfair Display', serif;
+      font-size:1.6rem; color:#2b2b2b; font-weight:600;
+    }
+    .card .hint{
+      margin:-4px 0 18px 0;
+      font-family:'Inter', sans-serif; color:#6e625b; font-size:0.95rem;
     }
 
-    label {
-      font-size: 1rem;
-      color: #8b5a2b;
-      font-weight: 500;
+    label{
+      display:block; margin-bottom:6px; font-family:'Inter', sans-serif;
+      font-size:0.95rem; color:#2b2b2b;
+    }
+    input, textarea, select{
+      width:100%; background:#fff; color:#2b2b2b;
+      border:1px solid var(--border); border-radius:14px;
+      font-family:'Inter', sans-serif; font-size:1rem;
+      padding:12px 14px; outline:none;
+      transition: border-color .2s, box-shadow .2s, transform .05s;
+    }
+    input:focus, textarea:focus, select:focus{
+      border-color: var(--accent);
+      box-shadow: 0 0 0 4px rgba(244,232,220,0.7);
+    }
+    textarea{ min-height:140px; resize:vertical; }
+
+    .grid{ display:grid; grid-template-columns:1fr 1fr; gap:16px; }
+    .full{ grid-column:1 / -1; }
+
+    .actions{ display:flex; gap:12px; margin-top:6px; }
+    .btn{
+      appearance:none; cursor:pointer; border-radius:999px;
+      border:1px solid var(--accent); background: var(--accent);
+      color:#fff; padding:12px 20px; font-family:'Inter', sans-serif; font-size:0.98rem;
+      transition: transform .05s, box-shadow .2s, background .2s, border-color .2s;
+      box-shadow: 0 10px 22px rgba(0,0,0,0.12);
+    }
+    .btn:hover{ background:#a57957; border-color:#a57957; }
+    .btn:active{ transform: translateY(1px); }
+    .btn.secondary{ background:transparent; color:#a57957; }
+    .btn.secondary:hover{ background:rgba(165,121,87,0.08); }
+
+    .note{ margin-top:8px; font-family:'Inter', sans-serif; color:#6e625b; font-size:0.9rem; }
+
+    .alert{
+      display:none; margin-top:14px; border-radius:12px; padding:12px 14px;
+      font-family:'Inter', sans-serif; font-size:0.95rem;
+    }
+    .alert.success{ background:#e9f6f1; border:1px solid #cfeae1; color:#1a7f5a; }
+    .alert.error{ background:#fbeeee; border:1px solid #f2d0d0; color:#9a2a2a; }
+
+    footer{
+      text-align:center; padding:28px 20px 40px; color:var(--ink-soft);
+      font-family:'Inter', sans-serif; font-size:0.95rem;
+      text-shadow: 0 1px 8px rgba(0,0,0,0.1);
     }
 
-    input, textarea {
-      width: 100%;
-      padding: 12px 14px;
-      border-radius: 8px;
-      border: 1px solid #c9a97f;
-      background-color: #fff;
-      color: #8b5a2b;
-      font-size: 1rem;
-      font-family: inherit;
-      transition: 0.3s;
+    /* Mobile tweaks */
+    @media (max-width: 980px){
+      .wrap{ grid-template-columns: 1fr; gap:28px; }
+      /* repositionner un peu l’image pour mieux cadrer sur petit écran */
+      body{ background-position: center top; }
     }
-
-    input:focus, textarea:focus {
-      outline: none;
-      border-color: #8b5a2b;
-      box-shadow: 0 0 0 2px rgba(139, 90, 43, 0.15);
-    }
-
-    textarea {
-      resize: vertical;
-      min-height: 120px;
-    }
-
-    button {
-      align-self: flex-start;
-      background: #8b5a2b; /* bouton marron */
-      color: #fff;
-      border: 1px solid #8b5a2b;
-      padding: 12px 38px;
-      border-radius: 30px;
-      font-size: 1rem;
-      cursor: pointer;
-      transition: 0.3s;
-    }
-
-    button:hover {
-      background-color: transparent;
-      color: #8b5a2b;
-    }
-
-    .infos {
-      margin-top: 60px;
-      line-height: 1.8;
-    }
-
-    .infos h2 {
-      font-family: 'Playfair Display', serif;
-      font-size: 1.6rem;
-      margin-bottom: 10px;
-      color: #8b5a2b;
-    }
-
-    .infos p {
-      margin: 4px 0;
-      color: #7c4a1d;
-    }
-
-    a {
-      color: #8b5a2b;
-      text-decoration: underline;
-      transition: 0.3s;
-    }
-
-    a:hover {
-      opacity: 0.7;
-    }
-
-    @media (max-width: 768px) {
-      .container {
-        padding: 6vh 20px;
-      }
-      h1 {
-        font-size: 2.4rem;
-      }
+    @media (max-width: 560px){
+      nav{ gap:24px; }
+      .grid{ grid-template-columns: 1fr; }
+      .actions{ flex-direction: column; }
     }
   </style>
 </head>
 <body>
-  <div class="container">
-    <h1>Contact</h1>
-    <p class="subtitle">Un rêve commence toujours par une rencontre.</p>
 
-    <form action="#" method="post">
-      <label for="nom">Nom</label>
-      <input type="text" id="nom" name="nom" placeholder="Votre nom complet" required>
+  <!-- NAV -->
+  <nav>
+    <a href="index.html#about">En savoir plus</a>
+    <a href="contact.html">Contact</a>
+    <a href="index.html#avis">Nos avis</a>
+  </nav>
 
-      <label for="email">Email</label>
-      <input type="email" id="email" name="email" placeholder="Votre adresse e-mail" required>
+  <main class="wrap">
+    <!-- Colonne gauche : comme la home -->
+    <section class="left">
+      <h1>Contact</h1>
+      <p class="baseline">Un accompagnement sur-mesure, une attention à chaque détail.</p>
+    </section>
 
-      <label for="message">Message</label>
-      <textarea id="message" name="message" placeholder="Votre message..." required></textarea>
+    <!-- Colonne droite : carte formulaire -->
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Écrivez-nous</h2>
+      <p class="hint">Nous vous répondons sous 24–48h ouvrées.</p>
 
-      <button type="submit">Envoyer</button>
-    </form>
+      <form id="formContact" novalidate>
+        <div class="grid">
+          <div>
+            <label for="nom">Nom complet *</label>
+            <input id="nom" name="nom" type="text" placeholder="Ex : Imane Y." required />
+          </div>
 
-    <div class="infos">
-      <h2>Maison Bianca</h2>
-      <p>Atelier sur rendez-vous — Paris</p>
-      <p><a href="mailto:contact@maisonbianca.fr">contact@maisonbianca.fr</a></p>
-      <p>Instagram : <a href="#">@maisonbianca</a></p>
-    </div>
-  </div>
+          <div>
+            <label for="email">E-mail *</label>
+            <input id="email" name="email" type="email" placeholder="vous@exemple.com" required />
+          </div>
+
+          <div>
+            <label for="telephone">Téléphone</label>
+            <input id="telephone" name="telephone" type="tel" placeholder="+33 6 12 34 56 78" />
+          </div>
+
+          <div>
+            <label for="sujet">Sujet</label>
+            <select id="sujet" name="sujet">
+              <option value="rendezvous">Prendre rendez-vous</option>
+              <option value="collection">Renseignement collection</option>
+              <option value="surmesure">Création sur-mesure</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+
+          <div class="full">
+            <label for="message">Votre message *</label>
+            <textarea id="message" name="message" placeholder="Parlez-nous de votre projet…" required></textarea>
+          </div>
+        </div>
+
+        <div class="actions">
+          <button type="submit" class="btn">Envoyer</button>
+          <button type="reset" class="btn secondary">Effacer</button>
+        </div>
+
+        <p class="note">* Champs obligatoires</p>
+
+        <div id="ok" class="alert success" role="status" aria-live="polite">
+          Merci ! Votre message a bien été envoyé. Nous revenons vers vous très vite.
+        </div>
+        <div id="ko" class="alert error" role="alert" aria-live="assertive">
+          Oups, certains champs sont manquants ou invalides. Merci de vérifier le formulaire.
+        </div>
+      </form>
+    </section>
+  </main>
+
+  <footer>
+    © <span id="year"></span> Maison Bianca — L’élégance née d’un rêve
+  </footer>
+
+  <script>
+    // année dynamique
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // validation simple (demo sans backend)
+    const form = document.getElementById('formContact');
+    const ok = document.getElementById('ok');
+    const ko = document.getElementById('ko');
+
+    form.addEventListener('submit', (e) => {
+      e.preventDefault();
+      ok.style.display = 'none';
+      ko.style.display = 'none';
+
+      const nom = form.nom.value.trim();
+      const email = form.email.value.trim();
+      const message = form.message.value.trim();
+      const emailRx = /^[^\\s@]+@[^\\s@]+\\.[^\\s@]+$/;
+
+      if (!nom || !emailRx.test(email) || !message){
+        ko.style.display = 'block';
+        return;
+      }
+      ok.style.display = 'block';
+      form.reset();
+    });
+  </script>
 </body>
 </html>
