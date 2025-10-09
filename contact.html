@@ -7,6 +7,8 @@
 
   <!-- Polices -->
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/contact.css">
 
   <style>
     :root{
@@ -262,7 +264,6 @@
       <p class="baseline">Un accompagnement sur-mesure, une attention à chaque détail.</p>
     </section>
 
-    <!-- Colonne droite : formulaire -->
     <section class="card" aria-labelledby="form-title">
       <h2 id="form-title">Écrivez-nous</h2>
       <p class="hint">Nous vous répondons sous 24–48h ouvrées.</p>
@@ -313,9 +314,7 @@
     </section>
   </main>
 
-  <footer>
-    © <span id="year"></span> Maison Bianca — L’élégance née d’un rêve
-  </footer>
+  <footer>© <span id="year"></span> Maison Bianca — L’élégance née d’un rêve</footer>
 
   <script>
     // Année dynamique
@@ -350,7 +349,6 @@
       e.preventDefault();
       ok.style.display = 'none';
       ko.style.display = 'none';
-
       const nom = form.nom.value.trim();
       const email = form.email.value.trim();
       const message = form.message.value.trim();
@@ -364,5 +362,32 @@
       form.reset();
     });
   </script>
+  <script>
+  (function () {
+    const btn = document.querySelector('.menu-toggle');
+    const nav = document.getElementById('mainnav');
+    if (!btn || !nav) return;
+
+    function toggleMenu(forceClose){
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      const willOpen = forceClose ? false : !expanded;
+      btn.setAttribute('aria-expanded', String(willOpen));
+      btn.setAttribute('aria-label', willOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+      nav.classList.toggle('open', willOpen);
+    }
+
+    btn.addEventListener('click', () => toggleMenu());
+
+    // Fermer en cliquant un lien
+    nav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => toggleMenu(true));
+    });
+
+    // Fermer avec Echap
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') toggleMenu(true);
+    });
+  })();
+</script>
 </body>
 </html>

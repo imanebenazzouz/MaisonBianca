@@ -1,0 +1,36 @@
+
+    html,body{ height:100%; margin:0; padding:0; font-family:'Playfair Display',serif; color:#fff; }
+
+    .bg{
+      position:fixed; inset:0; z-index:-1;
+      background:
+        linear-gradient(0deg, rgba(0,0,0,.05), rgba(0,0,0,.05)),
+        url("../asset/simple2.png") center/cover no-repeat;
+    }
+
+   
+
+    main{ max-width:1100px; margin:0 auto 60px; padding:110px 24px 40px; }
+    h1{
+      font-size:3.6rem; text-align:center; margin:0 0 20px; letter-spacing:1px;
+      text-shadow:0 2px 14px rgba(0,0,0,.12);
+    }
+    .intro{
+      text-align:center; font-family:'Cormorant Garamond',serif; font-size:1.4rem; color:#f4e8dc;
+      font-style:italic; margin-bottom:60px; text-shadow:0 1px 10px rgba(0,0,0,.10);
+    }
+
+    .avis-container{ display:grid; grid-template-columns:repeat(auto-fit,minmax(300px,1fr)); gap:30px; }
+    .avis{
+      background:rgba(255,255,255,.10); border-radius:20px; padding:30px;
+      box-shadow:0 10px 30px rgba(0,0,0,.15); text-align:center; backdrop-filter:blur(2px);
+    }
+    .avis p{ font-family:'Cormorant Garamond',serif; font-size:1.2rem; color:#f8f5f2; margin:0 0 20px; line-height:1.6; }
+    .author{ font-weight:600; font-family:'Playfair Display',serif; font-size:1.1rem; }
+
+    footer{
+      text-align:center; padding:40px 20px; font-family:'Cormorant Garamond',serif; color:#f4e8dc; font-size:1rem;
+      text-shadow:0 1px 8px rgba(0,0,0,.08);
+    }
+
+ 
