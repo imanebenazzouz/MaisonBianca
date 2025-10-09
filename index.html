@@ -26,19 +26,17 @@
     }
 
     body {
-      /* image à droite en desktop */
-      background-image: url("asset/index3.png");
-      background-size: contain;
-      background-position: right center;
-      background-repeat: no-repeat;
-      background-color: var(--bg);
-      color: var(--text);
-      font-family: 'Playfair Display', serif;
-      display: grid;
-      grid-template-rows: auto 1fr;
-      min-height: 100dvh;
-    }
-
+  background-image: url("asset/index3.png");
+  background-size: cover;         /* occupe tout l’écran */
+  background-position: center;    /* centrée */
+  background-repeat: no-repeat;
+  background-color: transparent;  /* plus de couleur marron */
+  color: var(--text);
+  font-family: 'Playfair Display', serif;
+  display: grid;
+  grid-template-rows: auto 1fr;
+  min-height: 100dvh;
+}
     /* petit voile dégradé pour lisibilité sur petits écrans */
     .overlay {
       position: fixed;
