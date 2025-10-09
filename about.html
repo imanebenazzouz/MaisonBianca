@@ -5,116 +5,24 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>En savoir plus — Maison Bianca</title>
 
-  <!-- Polices -->
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
 
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      background: linear-gradient(180deg, #b88b68 0%, #a97f5e 100%);
-      color: #fff;
-      font-family: 'Playfair Display', serif;
-      position: relative;
-    }
-
-    /* Menu identique */
-    nav {
-      position: absolute;
-      top: 30px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 50px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      font-weight: 300;
-    }
-    nav a {
-      color: #fff;
-      text-decoration: none;
-      transition: color 0.3s, transform 0.2s;
-    }
-    nav a:hover {
-      color: #f4e8dc;
-      transform: scale(1.05);
-    }
-
-    /* Contenu principal */
-    .container {
-      max-width: 1100px;
-      margin: 120px auto 60px;
-      padding: 0 24px;
-    }
-
-    h1 {
-      font-size: 3.6rem;
-      margin-bottom: 20px;
-      text-align: center;
-      font-weight: 600;
-      letter-spacing: 1px;
-    }
-
-    .intro {
-      text-align: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.4rem;
-      color: #f4e8dc;
-      font-style: italic;
-      max-width: 800px;
-      margin: 0 auto 60px;
-    }
-
-    .sections {
-      display: flex;
-      flex-direction: column;
-      gap: 60px;
-    }
-
-    .section {
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 20px;
-      padding: 40px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.1);
-    }
-
-    .section h2 {
-      font-size: 2rem;
-      margin-bottom: 10px;
-      font-weight: 500;
-      color: #fff;
-    }
-
-    .section p {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.2rem;
-      line-height: 1.7;
-      color: #f8f5f2;
-      margin: 0;
-    }
-
-    footer {
-      text-align: center;
-      padding: 40px 20px;
-      font-family: 'Cormorant Garamond', serif;
-      color: #f4e8dc;
-      font-size: 1rem;
-    }
-
-    @media (max-width: 768px) {
-      h1 { font-size: 2.4rem; }
-      .intro { font-size: 1.1rem; }
-      .section h2 { font-size: 1.6rem; }
-    }
-  </style>
+  <!-- d’abord le style commun (nav + burger), puis le CSS de la page -->
+  <link rel="stylesheet" href="css/common.css">
+  <link rel="stylesheet" href="css/about.css">
 </head>
-
 <body>
-  <nav>
-    <a href="index.html#about">En savoir plus</a>
+  <div class="bg"></div>
+
+  <!-- Bouton burger -->
+  <button class="menu-toggle" aria-expanded="false" aria-controls="mainnav" aria-label="Ouvrir le menu">
+    <span class="burger"></span>
+  </button>
+
+  <!-- nav avec ID -->
+  <nav id="mainnav">
+    <a href="index.html">Accueil</a>
+    <a href="about.html">En savoir plus</a>
     <a href="contact.html">Contact</a>
     <a href="avis.html">Nos avis</a>
   </nav>
@@ -124,20 +32,20 @@
     <p class="intro">Une maison de couture née de la passion, de la précision et de l’amour du détail.</p>
 
     <div class="sections">
-      <div class="section">
+      <article class="section">
         <h2>Notre histoire</h2>
         <p>Depuis sa création, Maison Bianca imagine des pièces qui subliment la féminité. Chaque robe est conçue comme une œuvre d’art, alliant la douceur des tissus à la rigueur du savoir-faire artisanal français. Inspirée par la lumière de Paris et la grâce intemporelle de la mariée moderne, chaque création est une promesse d’élégance.</p>
-      </div>
+      </article>
 
-      <div class="section">
+      <article class="section">
         <h2>Notre savoir-faire</h2>
-        <p>Nos ateliers travaillent dans le respect des traditions haute couture. Dentelles fines, broderies délicates et soies naturelles sont soigneusement sélectionnées pour créer des pièces uniques. Chaque robe est ajustée à la main, selon les mesures et le rêve de chaque cliente.</p>
-      </div>
+        <p>Nos ateliers travaillent dans le respect des traditions haute couture. Dentelles fines, broderies délicates et soies naturelles sont sélectionnées pour créer des pièces uniques. Chaque robe est ajustée à la main, selon les mesures et le rêve de chaque cliente.</p>
+      </article>
 
-      <div class="section">
+      <article class="section">
         <h2>Nos valeurs</h2>
-        <p>Authenticité, élégance, respect de l’environnement et écoute du client sont les piliers de Maison Bianca. Nous croyons qu’une création réussie naît d’une rencontre entre l’émotion et la précision.</p>
-      </div>
+        <p>Authenticité, élégance, respect de l’environnement et écoute du client sont les piliers de Maison Bianca.</p>
+      </article>
     </div>
   </main>
 
@@ -145,8 +53,29 @@
     © <span id="year"></span> Maison Bianca — L’élégance née d’un rêve
   </footer>
 
+  <!-- petit script année + burger -->
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
+    // année dynamique
+    document.getElementById('year').textContent = new Date().getFullYear();
+
+    // burger (même logique pour toutes les pages)
+    (function () {
+      const btn = document.querySelector('.menu-toggle');
+      const nav = document.getElementById('mainnav');
+      if (!btn || !nav) return;
+
+      function toggleMenu(forceClose){
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        const willOpen = forceClose ? false : !expanded;
+        btn.setAttribute('aria-expanded', String(willOpen));
+        btn.setAttribute('aria-label', willOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+        nav.classList.toggle('open', willOpen);
+      }
+
+      btn.addEventListener('click', () => toggleMenu());
+      nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(true)));
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(true); });
+    })();
   </script>
 </body>
 </html>
