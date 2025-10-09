@@ -5,109 +5,21 @@
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>Vos avis — Maison Bianca</title>
 
-  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
-
-  <style>
-    html, body {
-      margin: 0;
-      padding: 0;
-      height: 100%;
-      background: linear-gradient(180deg, #b88b68 0%, #a97f5e 100%);
-      color: #fff;
-      font-family: 'Playfair Display', serif;
-      position: relative;
-    }
-
-    nav {
-      position: absolute;
-      top: 30px;
-      left: 50%;
-      transform: translateX(-50%);
-      display: flex;
-      gap: 50px;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.3rem;
-      letter-spacing: 1px;
-      text-transform: uppercase;
-      font-weight: 300;
-    }
-    nav a {
-      color: #fff;
-      text-decoration: none;
-      transition: color 0.3s, transform 0.2s;
-    }
-    nav a:hover {
-      color: #f4e8dc;
-      transform: scale(1.05);
-    }
-
-    main {
-      max-width: 1100px;
-      margin: 120px auto 60px;
-      padding: 0 24px;
-    }
-
-    h1 {
-      font-size: 3.6rem;
-      text-align: center;
-      margin-bottom: 20px;
-      letter-spacing: 1px;
-    }
-
-    .intro {
-      text-align: center;
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.4rem;
-      color: #f4e8dc;
-      font-style: italic;
-      margin-bottom: 60px;
-    }
-
-    .avis-container {
-      display: grid;
-      grid-template-columns: repeat(auto-fit, minmax(300px, 1fr));
-      gap: 30px;
-    }
-
-    .avis {
-      background: rgba(255, 255, 255, 0.08);
-      border-radius: 20px;
-      padding: 30px;
-      box-shadow: 0 10px 30px rgba(0, 0, 0, 0.1);
-      text-align: center;
-    }
-
-    .avis p {
-      font-family: 'Cormorant Garamond', serif;
-      font-size: 1.2rem;
-      color: #f8f5f2;
-      margin: 0 0 20px 0;
-    }
-
-    .avis .author {
-      font-weight: 600;
-      font-family: 'Playfair Display', serif;
-      font-size: 1.1rem;
-      color: #fff;
-    }
-
-    footer {
-      text-align: center;
-      padding: 40px 20px;
-      font-family: 'Cormorant Garamond', serif;
-      color: #f4e8dc;
-      font-size: 1rem;
-    }
-
-    @media (max-width: 768px) {
-      h1 { font-size: 2.4rem; }
-      .intro { font-size: 1.1rem; }
-    }
-  </style>
+  <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="css/common.css">
+   <link rel="stylesheet" href="css/avis.css">
 </head>
 
 <body>
-  <nav>
+  <div class="bg"></div>
+  <!-- Bouton burger -->
+  <button class="menu-toggle" aria-expanded="false" aria-controls="mainnav" aria-label="Ouvrir le menu">
+    <span class="burger"></span>
+  </button>
+
+  <!-- Donne l'ID ici -->
+  <nav id="mainnav">
+    <a href="index.html">Accueil</a>
     <a href="about.html">En savoir plus</a>
     <a href="contact.html">Contact</a>
     <a href="avis.html">Nos avis</a>
@@ -118,34 +30,41 @@
     <p class="intro">Merci à toutes celles qui ont fait confiance à Maison Bianca pour sublimer leur moment unique.</p>
 
     <div class="avis-container">
-      <div class="avis">
-        <p>« Une expérience inoubliable. L’équipe a su comprendre exactement ce que je voulais. La robe était parfaite, du premier essayage au jour J. »</p>
-        <div class="author">— Camille L.</div>
-      </div>
-
-      <div class="avis">
-        <p>« Raffinement, douceur et professionnalisme. J’ai eu l’impression d’être une princesse. Merci pour tout. »</p>
-        <div class="author">— Sarah B.</div>
-      </div>
-
-      <div class="avis">
-        <p>« Chaque détail est pensé avec soin. On ressent la passion et l’amour du métier dans chaque couture. »</p>
-        <div class="author">— Élodie M.</div>
-      </div>
-
-      <div class="avis">
-        <p>« Une maison qui marie élégance et modernité. Merci à toute l’équipe pour cette robe magique. »</p>
-        <div class="author">— Inès R.</div>
-      </div>
+      <article class="avis"><p>« Une expérience inoubliable. L’équipe a su comprendre exactement ce que je voulais. La robe était parfaite, du premier essayage au jour J. »</p><div class="author">— Camille L.</div></article>
+      <article class="avis"><p>« Raffinement, douceur et professionnalisme. J’ai eu l’impression d’être une princesse. Merci pour tout. »</p><div class="author">— Sarah B.</div></article>
+      <article class="avis"><p>« Chaque détail est pensé avec soin. On ressent la passion et l’amour du métier dans chaque couture. »</p><div class="author">— Élodie M.</div></article>
+      <article class="avis"><p>« Une maison qui marie élégance et modernité. Merci à toute l’équipe pour cette robe magique. »</p><div class="author">— Inès R.</div></article>
     </div>
   </main>
 
-  <footer>
-    © <span id="year"></span> Maison Bianca — L’élégance née d’un rêve
-  </footer>
-
+  <footer>© <span id="year"></span> Maison Bianca — L’élégance née d’un rêve</footer>
+  <script>document.getElementById('year').textContent=new Date().getFullYear();</script>
   <script>
-    document.getElementById("year").textContent = new Date().getFullYear();
-  </script>
+  (function () {
+    const btn = document.querySelector('.menu-toggle');
+    const nav = document.getElementById('mainnav');
+    if (!btn || !nav) return;
+
+    function toggleMenu(forceClose){
+      const expanded = btn.getAttribute('aria-expanded') === 'true';
+      const willOpen = forceClose ? false : !expanded;
+      btn.setAttribute('aria-expanded', String(willOpen));
+      btn.setAttribute('aria-label', willOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+      nav.classList.toggle('open', willOpen);
+    }
+
+    btn.addEventListener('click', () => toggleMenu());
+
+    // Fermer en cliquant un lien
+    nav.querySelectorAll('a').forEach(a => {
+      a.addEventListener('click', () => toggleMenu(true));
+    });
+
+    // Fermer avec Echap
+    window.addEventListener('keydown', (e) => {
+      if (e.key === 'Escape') toggleMenu(true);
+    });
+  })();
+</script>
 </body>
 </html>
