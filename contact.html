@@ -8,17 +8,17 @@
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/contact.css">
-
 </head>
 
 <body>
   <div class="bg"></div>
-   <!-- Bouton burger -->
+
+  <!-- Bouton burger -->
   <button class="menu-toggle" aria-expanded="false" aria-controls="mainnav" aria-label="Ouvrir le menu">
     <span class="burger"></span>
   </button>
 
-  <!-- Donne l'ID ici -->
+  <!-- Navigation -->
   <nav id="mainnav">
     <a href="index.html">Accueil</a>
     <a href="about.html">En savoir plus</a>
@@ -26,67 +26,75 @@
     <a href="avis.html">Nos avis</a>
   </nav>
 
- <main class="wrap">
-  <!-- Phrase d'accroche centrée -->
-  <p class="baseline">Un accompagnement sur-mesure, une attention à chaque détail.</p>
+  <main class="wrap">
+    <!-- Phrase d'accroche centrée -->
+    <p class="baseline">Un accompagnement sur-mesure, une attention à chaque détail.</p>
 
-  <!-- Carte formulaire centrée -->
-  <section class="card" aria-labelledby="form-title">
-    <h2 id="form-title">Écrivez-nous</h2>
-    <p class="hint">Nous vous répondons sous 24–48h ouvrées.</p>
+    <!-- Carte formulaire centrée -->
+    <section class="card" aria-labelledby="form-title">
+      <h2 id="form-title">Écrivez-nous</h2>
+      <p class="hint">Nous vous répondons sous 24–48h ouvrées.</p>
 
-    <form id="formContact" novalidate>
-      <div class="grid">
-        <div>
-          <label for="nom">Nom complet *</label>
-          <input id="nom" name="nom" type="text" placeholder="Ex : Imane Y." required />
+      <form id="formContact" novalidate>
+        <div class="grid">
+          <div>
+            <label for="nom">Nom complet *</label>
+            <input id="nom" name="nom" type="text" placeholder="Ex : Imane Y." autocomplete="name" required />
+          </div>
+          <div>
+            <label for="email">E-mail *</label>
+            <input id="email" name="email" type="email" placeholder="vous@exemple.com" autocomplete="email" required />
+          </div>
+          <div>
+            <label for="telephone">Téléphone</label>
+            <input id="telephone" name="telephone" type="tel" placeholder="+33 6 12 34 56 78" autocomplete="tel" inputmode="tel" />
+          </div>
+          <div>
+            <label for="sujet">Sujet</label>
+            <select id="sujet" name="sujet">
+              <option value="rendezvous">Prendre rendez-vous</option>
+              <option value="collection">Renseignement collection</option>
+              <option value="surmesure">Création sur-mesure</option>
+              <option value="autre">Autre</option>
+            </select>
+          </div>
+          <div class="full">
+            <label for="message">Votre message *</label>
+            <textarea id="message" name="message" placeholder="Parlez-nous de votre projet…" required></textarea>
+          </div>
         </div>
-        <div>
-          <label for="email">E-mail *</label>
-          <input id="email" name="email" type="email" placeholder="vous@exemple.com" required />
-        </div>
-        <div>
-          <label for="telephone">Téléphone</label>
-          <input id="telephone" name="telephone" type="tel" placeholder="+33 6 12 34 56 78" />
-        </div>
-        <div>
-          <label for="sujet">Sujet</label>
-          <select id="sujet" name="sujet">
-            <option value="rendezvous">Prendre rendez-vous</option>
-            <option value="collection">Renseignement collection</option>
-            <option value="surmesure">Création sur-mesure</option>
-            <option value="autre">Autre</option>
-          </select>
-        </div>
-        <div class="full">
-          <label for="message">Votre message *</label>
-          <textarea id="message" name="message" placeholder="Parlez-nous de votre projet…" required></textarea>
-        </div>
-      </div>
 
-      <div class="actions">
-        <button type="submit" class="btn">Envoyer</button>
-        <button type="reset" class="btn secondary">Effacer</button>
-      </div>
+        <div class="actions">
+          <button type="submit" class="btn">Envoyer</button>
+          <button type="reset" class="btn secondary">Effacer</button>
+        </div>
 
-      <p class="note">* Champs obligatoires</p>
+        <p class="note">* Champs obligatoires</p>
 
-      <div id="ok" class="alert success" role="status" aria-live="polite">
-        Merci ! Votre message a bien été envoyé. Nous revenons vers vous très vite.
-      </div>
-      <div id="ko" class="alert error" role="alert" aria-live="assertive">
-        Oups, certains champs sont manquants ou invalides. Merci de vérifier le formulaire.
-      </div>
-    </form>
-  </section>
-</main>
+        <div id="ok" class="alert success" role="status" aria-live="polite">
+          Merci ! Votre message a bien été envoyé. Nous revenons vers vous très vite.
+        </div>
+        <div id="ko" class="alert error" role="alert" aria-live="assertive">
+          Oups, certains champs sont manquants ou invalides. Merci de vérifier le formulaire.
+        </div>
+      </form>
+    </section>
 
+    <!-- Bouton WhatsApp -->
+    <div class="whatsapp">
+      <a href="https://wa.me/33667650312" target="_blank" rel="noopener" class="btn whatsapp-btn" aria-label="Discuter sur WhatsApp">
+        💬 Discuter sur WhatsApp
+      </a>
+    </div>
+  </main>
 
   <footer>© <span id="year"></span> Maison Bianca — L’élégance née d’un rêve</footer>
 
   <script>
+    // Année auto
     document.getElementById('year').textContent = new Date().getFullYear();
 
+    // Validation légère du formulaire
     const form = document.getElementById('formContact');
     const ok = document.getElementById('ok');
     const ko = document.getElementById('ko');
@@ -102,33 +110,26 @@
       if (!nom || !emailRx.test(email) || !message){ ko.style.display='block'; return; }
       ok.style.display='block'; form.reset();
     });
+
+    // Menu burger (ouvre/ferme et gèle le scroll)
+    (function () {
+      const btn = document.querySelector('.menu-toggle');
+      const nav = document.getElementById('mainnav');
+      if (!btn || !nav) return;
+
+      function toggleMenu(forceClose){
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        const willOpen = forceClose ? false : !expanded;
+        btn.setAttribute('aria-expanded', String(willOpen));
+        btn.setAttribute('aria-label', willOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+        nav.classList.toggle('open', willOpen);
+        document.body.classList.toggle('nav-open', willOpen);
+      }
+
+      btn.addEventListener('click', () => toggleMenu());
+      nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(true)));
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(true); });
+    })();
   </script>
-  <script>
-  (function () {
-    const btn = document.querySelector('.menu-toggle');
-    const nav = document.getElementById('mainnav');
-    if (!btn || !nav) return;
-
-    function toggleMenu(forceClose){
-      const expanded = btn.getAttribute('aria-expanded') === 'true';
-      const willOpen = forceClose ? false : !expanded;
-      btn.setAttribute('aria-expanded', String(willOpen));
-      btn.setAttribute('aria-label', willOpen ? 'Fermer le menu' : 'Ouvrir le menu');
-      nav.classList.toggle('open', willOpen);
-    }
-
-    btn.addEventListener('click', () => toggleMenu());
-
-    // Fermer en cliquant un lien
-    nav.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => toggleMenu(true));
-    });
-
-    // Fermer avec Echap
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') toggleMenu(true);
-    });
-  })();
-</script>
 </body>
 </html>

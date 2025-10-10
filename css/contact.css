@@ -30,17 +30,17 @@ html, body{
 /* ===== Layout principal ===== */
 .wrap{
   width:100%;
-  max-width:760px;              /* largeur max du bloc global */
+  max-width:760px;
   margin:0 auto;
-  padding:20px 6vw 80px;
+  padding:20px 6vw 96px;
   min-height:100svh;
 
   display:flex;
   flex-direction:column;
-  align-items:center;           /* centre horizontalement */
-  justify-content:center;       /* centre verticalement */
-  gap:22px;                     /* espace entre phrase et formulaire */
-  text-align:center;            /* centre la phrase */
+  align-items:center;
+  justify-content:center;
+  gap:22px;
+  text-align:center;
 }
 
 /* ===== Phrase d’accroche ===== */
@@ -62,7 +62,7 @@ html, body{
   border:1px solid #eadfd6;
   border-radius:20px;
   box-shadow:0 16px 36px rgba(0,0,0,.18);
-  padding:20px 70px;
+  padding:24px 70px;
   backdrop-filter:blur(2px);
   width:min(100%, 680px);
   margin:0 auto;
@@ -86,6 +86,7 @@ label{
   font-family:'Inter',sans-serif;
   font-size:.95rem;
   color:#2b2b2b;
+  text-align:left;
 }
 
 input, textarea, select{
@@ -117,14 +118,14 @@ textarea{
 .grid{
   display:grid;
   grid-template-columns: repeat(2, minmax(0, 1fr));
-  column-gap:50px;     /* espace horizontal entre colonnes */
-  row-gap:16px;        /* espace vertical entre lignes */
+  column-gap:50px;
+  row-gap:16px;
 }
 
 .grid > div{
   display:flex;
   flex-direction:column;
-  gap:8px;             /* espace label / input */
+  gap:8px;
 }
 
 .full{ grid-column:1 / -1; }
@@ -136,6 +137,7 @@ textarea{
   gap:12px;
   margin-top:16px;
   justify-content:center;
+  flex-wrap:wrap;
 }
 
 .btn{
@@ -150,6 +152,10 @@ textarea{
   font-size:.98rem;
   transition:transform .05s, box-shadow .2s, background .2s, border-color .2s;
   box-shadow:0 10px 22px rgba(0,0,0,.12);
+  text-decoration:none;
+  display:inline-flex;
+  align-items:center;
+  justify-content:center;
 }
 .btn:hover{ background:#a57957; border-color:#a57957; }
 .btn:active{ transform:translateY(1px); }
@@ -182,6 +188,24 @@ textarea{
   color:#9a2a2a;
 }
 
+/* ===== WhatsApp ===== */
+.whatsapp{
+  display:flex;
+  justify-content:center;
+  margin-top:20px;
+}
+.whatsapp-btn{
+  background:#25D366;
+  border-color:#25D366;
+  color:#fff;
+  gap:6px;
+  box-shadow:0 10px 22px rgba(37,211,102,.25);
+}
+.whatsapp-btn:hover{
+  background:#1ebe5c;
+  border-color:#1ebe5c;
+}
+
 /* ===== Footer ===== */
 footer{
   text-align:center;
@@ -189,8 +213,136 @@ footer{
   font-family:'Inter',sans-serif;
   font-size:.95rem;
   text-shadow:0 1px 8px rgba(0,0,0,.08);
-  padding:0 20px;
-  margin:24px 0;
+  padding:0 20px 24px;
+  margin-top:12px;
+}
+
+/* =========================
+   MENU — IDENTIQUE À INDEX
+   ========================= */
+
+.menu-toggle {
+  display: none;
+}
+
+/* Nav desktop (même que index) */
+nav.nav {
+  position: fixed;
+  top: 20px;
+  right: 40px;
+  display: flex;
+  align-items: center;
+  gap: 28px;
+  z-index: 1000;
+  font-family: 'Inter', sans-serif;
+}
+
+nav.nav a {
+  text-decoration: none;
+  color: #fff;
+  font-weight: 300;
+  font-size: 0.95rem;
+  letter-spacing: 0.4px;
+  position: relative;
+  transition: color 0.2s ease;
+}
+
+/* effet hover souligné */
+nav.nav a::after {
+  content: "";
+  position: absolute;
+  bottom: -4px;
+  left: 0;
+  width: 0%;
+  height: 1px;
+  background: #fff;
+  transition: width 0.3s ease;
+}
+nav.nav a:hover::after {
+  width: 100%;
+}
+
+/* Burger seulement sur mobile */
+@media (max-width: 768px) {
+  .menu-toggle {
+    display: block;
+    position: fixed;
+    top: 18px;
+    right: 18px;
+    width: 42px;
+    height: 42px;
+    z-index: 1001;
+    background: transparent;
+    border: none;
+    cursor: pointer;
+  }
+
+  .menu-toggle .burger,
+  .menu-toggle .burger::before,
+  .menu-toggle .burger::after {
+    content: "";
+    display: block;
+    width: 24px;
+    height: 2px;
+    background: #fff;
+    position: relative;
+    transition: all 0.3s ease;
+    margin: 0 auto;
+  }
+
+  .menu-toggle .burger::before {
+    position: absolute;
+    top: -7px;
+  }
+  .menu-toggle .burger::after {
+    position: absolute;
+    top: 7px;
+  }
+
+  /* Nav fermée */
+  nav.nav {
+    position: fixed;
+    inset: 0;
+    background: rgba(11,13,18,0.96);
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    gap: 28px;
+    transform: translateY(-100%);
+    opacity: 0;
+    pointer-events: none;
+    transition: transform 0.3s ease, opacity 0.3s ease;
+  }
+
+  nav.nav.open {
+    transform: translateY(0);
+    opacity: 1;
+    pointer-events: auto;
+  }
+
+  nav.nav a {
+    font-size: 1.3rem;
+    font-weight: 400;
+  }
+
+  /* animation croix */
+  body.nav-open .menu-toggle .burger {
+    background: transparent;
+  }
+  body.nav-open .menu-toggle .burger::before {
+    transform: rotate(45deg);
+    top: 0;
+  }
+  body.nav-open .menu-toggle .burger::after {
+    transform: rotate(-45deg);
+    top: 0;
+  }
+
+  /* geler le scroll du fond */
+  body.nav-open {
+    overflow: hidden;
+    height: 100vh;
+  }
 }
 
 /* ===== Responsive ===== */
@@ -198,16 +350,26 @@ footer{
   .card{
     width:100%;
     max-width:680px;
-    padding:24px;
+    padding:22px;
   }
 }
 
 @media (max-width:640px){
   .grid{ grid-template-columns:1fr; }
-  .card{ padding:22px; border-radius:16px; }
+  .card{ padding:20px; border-radius:16px; }
+  .baseline{ font-size:1.25rem; }
 }
 
 @media (max-width:400px){
-  .baseline{ font-size:1rem; }
-  .btn{ width:100%; justify-content:center; }
+  .baseline{ font-size:1.05rem; }
+  .btn{ width:100%; }
+  .whatsapp{ padding:0 8px; }
 }
+
+.bg{
+      position:fixed; inset:0; z-index:-1;}
+      /* léger voile lisibilité (optionnel) */
+    .overlay{ position:fixed; inset:0; z-index:-1;
+      background: linear-gradient(90deg, rgba(0,0,0,.20) 0%, rgba(0,0,0,0) 45%);
+      pointer-events:none;
+    }
