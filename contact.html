@@ -26,61 +26,61 @@
     <a href="avis.html">Nos avis</a>
   </nav>
 
-  <main class="wrap">
-    <section class="content">
-      <h1>Contact</h1>
-      <p class="baseline">Un accompagnement sur-mesure, une attention à chaque détail.</p>
-    </section>
+ <main class="wrap">
+  <!-- Phrase d'accroche centrée -->
+  <p class="baseline">Un accompagnement sur-mesure, une attention à chaque détail.</p>
 
-    <section class="card" aria-labelledby="form-title">
-      <h2 id="form-title">Écrivez-nous</h2>
-      <p class="hint">Nous vous répondons sous 24–48h ouvrées.</p>
+  <!-- Carte formulaire centrée -->
+  <section class="card" aria-labelledby="form-title">
+    <h2 id="form-title">Écrivez-nous</h2>
+    <p class="hint">Nous vous répondons sous 24–48h ouvrées.</p>
 
-      <form id="formContact" novalidate>
-        <div class="grid">
-          <div>
-            <label for="nom">Nom complet *</label>
-            <input id="nom" name="nom" type="text" placeholder="Ex : Imane Y." required />
-          </div>
-          <div>
-            <label for="email">E-mail *</label>
-            <input id="email" name="email" type="email" placeholder="vous@exemple.com" required />
-          </div>
-          <div>
-            <label for="telephone">Téléphone</label>
-            <input id="telephone" name="telephone" type="tel" placeholder="+33 6 12 34 56 78" />
-          </div>
-          <div>
-            <label for="sujet">Sujet</label>
-            <select id="sujet" name="sujet">
-              <option value="rendezvous">Prendre rendez-vous</option>
-              <option value="collection">Renseignement collection</option>
-              <option value="surmesure">Création sur-mesure</option>
-              <option value="autre">Autre</option>
-            </select>
-          </div>
-          <div class="full">
-            <label for="message">Votre message *</label>
-            <textarea id="message" name="message" placeholder="Parlez-nous de votre projet…" required></textarea>
-          </div>
+    <form id="formContact" novalidate>
+      <div class="grid">
+        <div>
+          <label for="nom">Nom complet *</label>
+          <input id="nom" name="nom" type="text" placeholder="Ex : Imane Y." required />
         </div>
-
-        <div class="actions">
-          <button type="submit" class="btn">Envoyer</button>
-          <button type="reset" class="btn secondary">Effacer</button>
+        <div>
+          <label for="email">E-mail *</label>
+          <input id="email" name="email" type="email" placeholder="vous@exemple.com" required />
         </div>
-
-        <p class="note">* Champs obligatoires</p>
-
-        <div id="ok" class="alert success" role="status" aria-live="polite">
-          Merci ! Votre message a bien été envoyé. Nous revenons vers vous très vite.
+        <div>
+          <label for="telephone">Téléphone</label>
+          <input id="telephone" name="telephone" type="tel" placeholder="+33 6 12 34 56 78" />
         </div>
-        <div id="ko" class="alert error" role="alert" aria-live="assertive">
-          Oups, certains champs sont manquants ou invalides. Merci de vérifier le formulaire.
+        <div>
+          <label for="sujet">Sujet</label>
+          <select id="sujet" name="sujet">
+            <option value="rendezvous">Prendre rendez-vous</option>
+            <option value="collection">Renseignement collection</option>
+            <option value="surmesure">Création sur-mesure</option>
+            <option value="autre">Autre</option>
+          </select>
         </div>
-      </form>
-    </section>
-  </main>
+        <div class="full">
+          <label for="message">Votre message *</label>
+          <textarea id="message" name="message" placeholder="Parlez-nous de votre projet…" required></textarea>
+        </div>
+      </div>
+
+      <div class="actions">
+        <button type="submit" class="btn">Envoyer</button>
+        <button type="reset" class="btn secondary">Effacer</button>
+      </div>
+
+      <p class="note">* Champs obligatoires</p>
+
+      <div id="ok" class="alert success" role="status" aria-live="polite">
+        Merci ! Votre message a bien été envoyé. Nous revenons vers vous très vite.
+      </div>
+      <div id="ko" class="alert error" role="alert" aria-live="assertive">
+        Oups, certains champs sont manquants ou invalides. Merci de vérifier le formulaire.
+      </div>
+    </form>
+  </section>
+</main>
+
 
   <footer>© <span id="year"></span> Maison Bianca — L’élégance née d’un rêve</footer>
 
