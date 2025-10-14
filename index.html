@@ -5,22 +5,30 @@
   <meta name="viewport" content="width=device-width, initial-scale=1" />
   <title>Maison Bianca</title>
 
+  <!-- Polices -->
   <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:wght@400;600&family=Inter:wght@300;400&family=Cormorant+Garamond:wght@300;400&display=swap" rel="stylesheet">
+
+  <!-- Preload des deux fonds (meilleur rendu du fondu) -->
+  <link rel="preload" as="image" href="asset/index3.png">
+  <link rel="preload" as="image" href="asset/simple.png">
+
+  <!-- CSS -->
   <link rel="stylesheet" href="css/common.css">
   <link rel="stylesheet" href="css/index.css">
-  
-  
 </head>
 
 <body>
-  <div class="bg"></div>
+  <!-- Deux calques de fond pour le fondu (simple dessous, mannequin dessus) -->
+  <div class="bg bgB" aria-hidden="true"></div>  <!-- simple.png -->
+  <div class="bg bgA" aria-hidden="true"></div>  <!-- index3.png (mannequin, qui fade) -->
   <div class="overlay" aria-hidden="true"></div>
- <!-- Bouton burger -->
+
+  <!-- Bouton burger -->
   <button class="menu-toggle" aria-expanded="false" aria-controls="mainnav" aria-label="Ouvrir le menu">
     <span class="burger"></span>
   </button>
 
-  <!-- Donne l'ID ici -->
+  <!-- Navigation -->
   <nav id="mainnav">
     <a href="index.html">Accueil</a>
     <a href="about.html">En savoir plus</a>
@@ -28,39 +36,180 @@
     <a href="avis.html">Nos avis</a>
   </nav>
 
+  <!-- Hero -->
   <main class="hero">
     <div class="content">
       <h1>Maison Bianca</h1>
       <p>L’élégance née d’un rêve</p>
     </div>
   </main>
+
+  <section id="models" class="models">
+  <div class="section-head">
+    <h2>Nos modèles</h2>
+    <p>Une sélection de silhouettes Maison Bianca – délicatesse, coupe et mouvement.</p>
+  </div>
+
+  <div class="grid">
+    <!-- Carte 1 -->
+    <figure class="card reveal" data-tilt>
+      <img src="asset/robe1.jpg" loading="lazy" alt="Robe sirène satin ivoire">
+      <figcaption>
+        <h3>Sirène Satin</h3>
+        <span>Ivoire – coupe ajustée</span>
+      </figcaption>
+      <button class="zoom" aria-label="Agrandir l’image" data-lightbox="asset/robe1.jpg"></button>
+    </figure>
+
+    <!-- Carte 2 -->
+    <figure class="card reveal" data-tilt>
+      <img src="asset/robe2.jpg" loading="lazy" alt="Robe A-line tulle brodé">
+      <figcaption>
+        <h3>A-Line Tulle</h3>
+        <span>Broderies fines</span>
+      </figcaption>
+      <button class="zoom" aria-label="Agrandir l’image" data-lightbox="asset/robe2.jpg"></button>
+    </figure>
+
+    <!-- Carte 3 -->
+    <figure class="card reveal" data-tilt>
+      <img src="asset/robe3.jpg" loading="lazy" alt="Robe princesse organza perlé">
+      <figcaption>
+        <h3>Organza Perlé</h3>
+        <span>Volume princier</span>
+      </figcaption>
+      <button class="zoom" aria-label="Agrandir l’image" data-lightbox="asset/robe3.jpg"></button>
+    </figure>
+
+    <!-- Carte 4 -->
+    <figure class="card reveal" data-tilt>
+      <img src="asset/robe4.jpg" loading="lazy" alt="Robe dos nu minimaliste">
+      <figcaption>
+        <h3>Dos Nu</h3>
+        <span>Lignes épurées</span>
+      </figcaption>
+      <button class="zoom" aria-label="Agrandir l’image" data-lightbox="asset/robe4.jpg"></button>
+    </figure>
+
+    <!-- Carte 5 -->
+    <figure class="card reveal" data-tilt>
+      <img src="asset/robe5.jpg" loading="lazy" alt="Robe élégante col carré">
+      <figcaption>
+        <h3>Col Carré</h3>
+        <span>Élégance intemporelle</span>
+      </figcaption>
+      <button class="zoom" aria-label="Agrandir l’image" data-lightbox="asset/robe5.jpg"></button>
+    </figure>
+  </div>
+</section>
+
+  <!-- Lightbox -->
+  <div class="lightbox" role="dialog" aria-modal="true" aria-label="Aperçu du modèle" hidden>
+    <button class="lb-close" aria-label="Fermer l’aperçu">&times;</button>
+    <img class="lb-img" alt="">
+  </div>
+
+  <!-- JS -->
   <script>
   (function () {
+    /* ===== Menu burger ===== */
     const btn = document.querySelector('.menu-toggle');
     const nav = document.getElementById('mainnav');
-    if (!btn || !nav) return;
-
-    function toggleMenu(forceClose){
-      const expanded = btn.getAttribute('aria-expanded') === 'true';
-      const willOpen = forceClose ? false : !expanded;
-      btn.setAttribute('aria-expanded', String(willOpen));
-      btn.setAttribute('aria-label', willOpen ? 'Fermer le menu' : 'Ouvrir le menu');
-      nav.classList.toggle('open', willOpen);
+    if (btn && nav) {
+      function toggleMenu(forceClose){
+        const expanded = btn.getAttribute('aria-expanded') === 'true';
+        const willOpen = forceClose ? false : !expanded;
+        btn.setAttribute('aria-expanded', String(willOpen));
+        btn.setAttribute('aria-label', willOpen ? 'Fermer le menu' : 'Ouvrir le menu');
+        nav.classList.toggle('open', willOpen);
+      }
+      btn.addEventListener('click', () => toggleMenu());
+      nav.querySelectorAll('a').forEach(a => a.addEventListener('click', () => toggleMenu(true)));
+      window.addEventListener('keydown', (e) => { if (e.key === 'Escape') toggleMenu(true); });
     }
 
-    btn.addEventListener('click', () => toggleMenu());
+    /* ===== Révélation au scroll (ré-apparition en bas, disparition quand on remonte) ===== */
+    const reveals = document.querySelectorAll('.reveal');
+    let lastY = window.scrollY;
 
-    // Fermer en cliquant un lien
-    nav.querySelectorAll('a').forEach(a => {
-      a.addEventListener('click', () => toggleMenu(true));
+    if ('IntersectionObserver' in window && reveals.length){
+      const io = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          const el = entry.target;
+          if (entry.isIntersecting){
+            el.classList.add('revealed');
+          } else {
+            const goingUp = window.scrollY < lastY;
+            if (goingUp){ el.classList.remove('revealed'); }
+          }
+        });
+        lastY = window.scrollY;
+      }, { threshold: 0.15, rootMargin: '0px 0px -10% 0px' });
+      reveals.forEach(el => io.observe(el));
+    } else {
+      reveals.forEach(el => el.classList.add('revealed'));
+    }
+    window.addEventListener('scroll', () => { lastY = window.scrollY; }, { passive:true });
+
+    /* ===== Tilt 3D doux ===== */
+    const tiltCards = document.querySelectorAll('.card[data-tilt]');
+    tiltCards.forEach(card => {
+      const damp = 14;
+      function onMove(e){
+        const rect = card.getBoundingClientRect();
+        const x = e.clientX - rect.left, y = e.clientY - rect.top;
+        const rx = ((y / rect.height) - .5) * -damp;
+        const ry = ((x / rect.width)  - .5) *  damp;
+        card.style.transform = `perspective(800px) rotateX(${rx}deg) rotateY(${ry}deg)`;
+      }
+      function reset(){ card.style.transform = 'perspective(800px) rotateX(0) rotateY(0)'; }
+      card.addEventListener('pointermove', onMove);
+      card.addEventListener('pointerleave', reset);
     });
 
-    // Fermer avec Echap
-    window.addEventListener('keydown', (e) => {
-      if (e.key === 'Escape') toggleMenu(true);
+    /* ===== Lightbox ===== */
+    const lb = document.querySelector('.lightbox');
+    const lbImg = document.querySelector('.lb-img');
+    const lbClose = document.querySelector('.lb-close');
+
+    function openLightbox(src, alt=''){
+      if (!lb || !lbImg) return;
+      lbImg.src = src; lbImg.alt = alt || 'Aperçu';
+      lb.removeAttribute('hidden');
+      document.body.style.overflow = 'hidden';
+    }
+    function closeLightbox(){
+      if (!lb) return;
+      lb.setAttribute('hidden','');
+      document.body.style.overflow = '';
+      if (lbImg) { lbImg.src = ''; }
+    }
+    document.addEventListener('click', (e) => {
+      const btn = e.target.closest('[data-lightbox]');
+      if (btn){
+        const src = btn.getAttribute('data-lightbox');
+        const fig = btn.closest('figure');
+        const alt = fig ? (fig.querySelector('img')?.alt || '') : '';
+        openLightbox(src, alt);
+      } else if (e.target.matches('.lightbox')) {
+        closeLightbox();
+      }
     });
+    lbClose?.addEventListener('click', closeLightbox);
+    window.addEventListener('keydown', (e) => { if (e.key === 'Escape') closeLightbox(); });
+
+    /* ===== Fondu progressif du mannequin quand #models est visible ===== */
+    const bgA = document.querySelector('.bgA');           // calque avec mannequin
+    const modelsSection = document.getElementById('models');
+    if (bgA && modelsSection && 'IntersectionObserver' in window){
+      const obs = new IntersectionObserver((entries) => {
+        entries.forEach(entry => {
+          bgA.classList.toggle('fade', entry.isIntersecting);
+        });
+      }, { threshold: 0.2 });
+      obs.observe(modelsSection);
+    }
   })();
-</script>
-
+  </script>
 </body>
 </html>
